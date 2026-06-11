@@ -4,7 +4,7 @@ export const UserExistsQueryStringSchema = Type.Object({
   email: Type.String(),
 });
 
-export type UserExistsQuery = Static<typeof UserExistsQueryStringSchema>;
+export type UserExistsQueryString = Static<typeof UserExistsQueryStringSchema>;
 
 export const UserExistsResponseSchema = Type.Object({
   email: Type.String(),
