@@ -1,0 +1,34 @@
+{
+  "name": "@craftyverse/types",
+  "version": "0.1.0",
+  "description": "Shared TypeBox schemas and TypeScript types for the Craftyverse ecosystem",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/craftyverse/craftyverse-types.git"
+  },
+  "author": "Tony Li",
+  "license": "ISC",
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.49"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
