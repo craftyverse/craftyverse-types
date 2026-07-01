@@ -1,1 +1,2 @@
-export * from './user-exists'
+export * from "./register-user.schema";
+export * from "./user-exists.schema";
