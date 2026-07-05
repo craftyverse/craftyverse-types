@@ -1,5 +1,5 @@
 import { type Static, Type } from "@sinclair/typebox";
-import { UserSchema, type User } from "../../common/user.schema";
+import { UserStatusSchema } from "../../common/user.schema";
 
 export const VerifyUserRequestSchema = Type.Object({
   otp: Type.String(),
@@ -8,6 +8,9 @@ export const VerifyUserRequestSchema = Type.Object({
 
 export type VerifyUserRequest = Static<typeof VerifyUserRequestSchema>;
 
-export const VerifyUserReplySchema = UserSchema;
+export const VerifyUserReplySchema = Type.Object({
+  status: UserStatusSchema,
+  reason: Type.Optional(Type.String()),
+});
 
-export type VerifyUserReply = User;
+export type VerifyUserReply = Static<typeof VerifyUserReplySchema>;

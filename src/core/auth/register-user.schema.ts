@@ -1,11 +1,5 @@
 import { type Static, Type } from "@sinclair/typebox";
-
-export const RegisterUserStatusSchema = Type.Union([
-  Type.Literal("unverified"),
-  Type.Literal("verified"),
-]);
-
-export type RegisterUserStatus = Static<typeof RegisterUserStatusSchema>;
+import { UserStatusSchema } from "../../common/user.schema";
 
 export const RegisterUserRequestSchema = Type.Object({
   firstName: Type.String(),
@@ -22,7 +16,7 @@ export const RegisterUserReplySchema = Type.Object({
   firstName: Type.String(),
   lastName: Type.String(),
   email: Type.String(),
-  status: RegisterUserStatusSchema,
+  status: UserStatusSchema,
 });
 
 export type RegisterUserReply = Static<typeof RegisterUserReplySchema>;
