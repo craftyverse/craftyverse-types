@@ -1,0 +1,15 @@
+import { type Static, Type } from "@sinclair/typebox";
+import { UserSchema } from "../../common";
+
+export const LoginRequestSchema = Type.Object({
+  email: Type.String(),
+  password: Type.String(),
+});
+
+export type LoginRequest = Static<typeof LoginRequestSchema>;
+
+export const LoginReplySchema = Type.Object({
+  accessToken: Type.String(),
+  refreshToken: Type.String(),
+  user: UserSchema,
+});
