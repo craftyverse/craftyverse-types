@@ -1,6 +1,6 @@
 {
   "name": "@craftyverse/types",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Shared TypeBox schemas and TypeScript types for the Craftyverse ecosystem",
   "type": "module",
   "main": "./dist/index.js",
