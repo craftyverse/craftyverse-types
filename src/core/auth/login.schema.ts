@@ -9,7 +9,7 @@ export const LoginRequestSchema = Type.Object({
 export type LoginRequest = Static<typeof LoginRequestSchema>;
 
 export const LoginReplySchema = Type.Object({
-  accessToken: Type.String(),
+  accessToken: Type.Optional(Type.String()),
   refreshToken: Type.String(),
   user: UserSchema,
 });
