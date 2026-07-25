@@ -7,6 +7,13 @@ export const UserStatusSchema = Type.Union([
   Type.Literal("verified"),
 ]);
 
+export const UserRoleSchema = Type.Union([
+  Type.Literal("student"),
+  Type.Literal("teacher"),
+  Type.Literal("parent"),
+  Type.Literal("platform-admin"),
+]);
+
 export type UserStatus = Static<typeof UserStatusSchema>;
 
 export const UserSchema = Type.Object({
@@ -23,6 +30,7 @@ export const UserSchema = Type.Object({
   createdAt: Type.String(),
   updatedAt: Type.String(),
   deletedAt: NullableStringSchema,
+  role: UserRoleSchema,
 });
 
 export type User = Static<typeof UserSchema>;
