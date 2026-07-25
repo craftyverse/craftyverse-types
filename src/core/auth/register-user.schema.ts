@@ -7,6 +7,7 @@ export const RegisterUserRequestSchema = Type.Object({
   email: Type.String(),
   password: Type.String(),
   confirmPassword: Type.String(),
+  role: Type.String(),
 });
 
 export type RegisterUserRequest = Static<typeof RegisterUserRequestSchema>;
@@ -16,6 +17,7 @@ export const RegisterUserReplySchema = Type.Object({
   firstName: Type.String(),
   lastName: Type.String(),
   email: Type.String(),
+  role: Type.String(),
   status: UserStatusSchema,
 });
 
