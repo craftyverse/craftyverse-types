@@ -7,6 +7,8 @@ export const UserStatusSchema = Type.Union([
   Type.Literal("verified"),
 ]);
 
+export type UserStatus = Static<typeof UserStatusSchema>;
+
 export const UserRoleSchema = Type.Union([
   Type.Literal("student"),
   Type.Literal("teacher"),
@@ -14,7 +16,7 @@ export const UserRoleSchema = Type.Union([
   Type.Literal("platform-admin"),
 ]);
 
-export type UserStatus = Static<typeof UserStatusSchema>;
+export type UserRole = Static<typeof UserRoleSchema>;
 
 export const UserSchema = Type.Object({
   id: Type.String(),
