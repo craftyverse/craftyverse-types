@@ -19,7 +19,6 @@ export type DocumentUploadStatus = Static<typeof DocumentUploadStatusSchema>;
  * Response schema describing an accepted document and its upload state.
  */
 export const UploadDocumentReplySchema = Type.Object({
-  documentId: Type.String(),
   objectKey: Type.String(),
   messageId: Type.String(),
   fileSize: Type.String(),
