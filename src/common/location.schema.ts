@@ -8,6 +8,7 @@ export const LocationSchema = Type.Object({
   city: Type.String(),
   state: Type.String(),
   country: Type.String(),
+  timezone: Type.String(),
   createdAt: Type.String(),
   updatedAt: Type.String(),
   deletedAt: NullableStringSchema,
