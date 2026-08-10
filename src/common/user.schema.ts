@@ -1,6 +1,5 @@
 import { type Static, Type } from "@sinclair/typebox";
-
-const NullableStringSchema = Type.Union([Type.String(), Type.Null()]);
+import { NullableStringSchema } from "./errors";
 
 export const UserStatusSchema = Type.Union([
   Type.Literal("unverified"),

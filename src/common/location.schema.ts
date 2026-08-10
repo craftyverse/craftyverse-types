@@ -1,4 +1,5 @@
 import { type Static, Type } from "@sinclair/typebox";
+import { NullableStringSchema } from "./errors";
 
 export const LocationSchema = Type.Object({
   id: Type.String(),
@@ -7,5 +8,8 @@ export const LocationSchema = Type.Object({
   city: Type.String(),
   state: Type.String(),
   country: Type.String(),
+  createdAt: Type.String(),
+  updatedAt: Type.String(),
+  deletedAt: NullableStringSchema,
 });
 export type Location = Static<typeof LocationSchema>;
