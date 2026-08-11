@@ -28,3 +28,5 @@ export const InstitutionSchema = Type.Object({
   updatedAt: Type.String(),
   deletedAt: NullableStringSchema,
 });
+
+export type Institution = Static<typeof InstitutionSchema>;
