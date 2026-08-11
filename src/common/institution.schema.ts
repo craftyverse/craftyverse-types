@@ -7,7 +7,7 @@ export const InstitutionTypeSchema = Type.Union([
   Type.Literal("university"),
   Type.Literal("vocational"),
   Type.Literal("corporate"),
-  Type.Literal("orhter"),
+  Type.Literal("other"),
 ]);
 
 export type InstitutionType = Static<typeof InstitutionTypeSchema>;
