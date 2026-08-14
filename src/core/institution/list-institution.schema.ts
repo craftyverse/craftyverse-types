@@ -15,7 +15,7 @@ export type ListInstitutionQueryString = Static<
 
 export const ListInstitutionResponseSchema = Type.Object({
   data: Type.Array(InstitutionSchema),
-  PaginationSchema,
+  pagination: PaginationSchema,
 });
 
 export type ListInstitutionResponse = Static<
