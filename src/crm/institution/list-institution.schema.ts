@@ -35,7 +35,7 @@ export const ListInstitutionItemSchema = Type.Object({
   name: Type.String(),
   type: Type.String(),
   InstitutionImageAssetId: Type.Optional(Type.String()),
-  location: Type.Object(ListInstitutionLocationSchema),
+  location: ListInstitutionLocationSchema,
   courseCount: Type.Optional(Type.Number()),
   resourceCount: Type.Optional(Type.Number()),
   edititedAdmins: Type.Optional(Type.Array(ListInstitutionAdminUserSchema)),
