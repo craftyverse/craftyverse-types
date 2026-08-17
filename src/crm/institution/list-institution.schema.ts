@@ -1,5 +1,5 @@
 import { Type, type Static } from "@sinclair/typebox";
-import { InstitutionStatusSchema } from "../../common";
+import { InstitutionStatusSchema, PaginationSchema } from "../../common";
 
 export const ListInstitutionQueryStringSchema = Type.Object({
   page: Type.Optional(Type.Integer({ minimum: 1, default: 1 })),
@@ -44,9 +44,10 @@ export const ListInstitutionItemSchema = Type.Object({
 
 export type ListInstitutionItem = Static<typeof ListInstitutionItemSchema>;
 
-export const ListInstitutionResponseSchema = Type.Array(
-  ListInstitutionItemSchema,
-);
+export const ListInstitutionResponseSchema = Type.Object({
+  data: Type.Array(ListInstitutionItemSchema),
+  pagination: PaginationSchema,
+});
 
 export type ListInstitutionResponse = Static<
   typeof ListInstitutionResponseSchema
