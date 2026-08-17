@@ -41,3 +41,13 @@ export const ListInstitutionItemSchema = Type.Object({
   edititedAdmins: Type.Optional(Type.Array(ListInstitutionAdminUserSchema)),
   status: InstitutionStatusSchema,
 });
+
+export type ListInstitutionItem = Static<typeof ListInstitutionItemSchema>;
+
+export const ListInstitutionResponseSchema = Type.Array(
+  ListInstitutionItemSchema,
+);
+
+export type ListInstitutionResponse = Static<
+  typeof ListInstitutionResponseSchema
+>;
