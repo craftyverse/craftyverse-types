@@ -12,6 +12,18 @@ export const InstitutionTypeSchema = Type.Union([
 
 export type InstitutionType = Static<typeof InstitutionTypeSchema>;
 
+export const InstitutionStatusSchema = Type.Union([
+  Type.Literal("draft"),
+  Type.Literal("approved"),
+  Type.Literal("rejected"),
+  Type.Literal("cancelled"),
+  Type.Literal("pending_review"),
+  Type.Literal("active"),
+  Type.Literal("faculty_setup_required"),
+]);
+
+export type InstitutionStatus = Static<typeof InstitutionStatusSchema>;
+
 export const InstitutionSchema = Type.Object({
   id: Type.String(),
   name: Type.String(),
@@ -23,7 +35,7 @@ export const InstitutionSchema = Type.Object({
   brandImageAssetId: Type.Optional(Type.String()),
   primaryBrandColor: Type.Optional(Type.String()),
   secondaryBrandColor: Type.Optional(Type.String()),
-  status: Type.String(),
+  status: InstitutionStatusSchema,
   createdAt: Type.String(),
   updatedAt: Type.String(),
   deletedAt: NullableStringSchema,
