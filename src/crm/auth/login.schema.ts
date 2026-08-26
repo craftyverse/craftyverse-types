@@ -14,7 +14,6 @@ export const LoginReplySchema = Type.Object({
   refreshToken: Type.Optional(Type.String()),
   idToken: Type.Optional(Type.String()),
   user: CurrentUserSchema,
-  role: UserRoleSchema,
 });
 
 export type LoginReply = Static<typeof LoginReplySchema>;
