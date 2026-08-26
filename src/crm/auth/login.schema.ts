@@ -1,5 +1,6 @@
 import { type Static, Type } from "@sinclair/typebox";
-import { UserRoleSchema, UserSchema } from "../../common";
+import { UserRoleSchema } from "../../common";
+import { CurrentUserSchema } from "../common/user.schema";
 
 export const LoginRequestSchema = Type.Object({
   email: Type.String(),
@@ -12,7 +13,7 @@ export const LoginReplySchema = Type.Object({
   accessToken: Type.Optional(Type.String()),
   refreshToken: Type.Optional(Type.String()),
   idToken: Type.Optional(Type.String()),
-  user: UserSchema,
+  user: CurrentUserSchema,
   role: UserRoleSchema,
 });
 
