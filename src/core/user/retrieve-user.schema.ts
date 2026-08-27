@@ -3,7 +3,7 @@ import { UserSchema } from "../../common";
 
 export const RetrieveUserQueryParamSchema = Type.Object({
   email: Type.String(),
-  auth0userId: Type.String(),
+  auth0UserId: Type.String(),
 });
 
 export type RetrieveUserQueryParam = Static<
