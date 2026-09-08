@@ -3,7 +3,7 @@ import { FacultySchema } from "../../common";
 
 export const CreateFacultyRequestSchema = Type.Object({
   name: Type.String(),
-  code: Type.String(),
+  code: Type.Optional(Type.String()),
   description: Type.Optional(Type.String()),
 });
 
