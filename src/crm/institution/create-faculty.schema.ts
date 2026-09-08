@@ -16,9 +16,9 @@ export const CreateFacultyReplySchema = Type.Object({
   id: Type.String(),
   name: Type.String(),
   code: Type.String(),
-  status: Type.String(),
+  type: Type.String(),
+  description: Type.String(),
   institutionId: Type.String(),
-  userId: Type.String(),
 });
 
 export type CreateFacultyReply = Static<typeof CreateFacultyReplySchema>;
