@@ -5,7 +5,7 @@ import { UserSchema } from "./user.schema";
 
 export const FacultySchema = Type.Object({
   id: Type.String(),
-  institutionId: InstitutionSchema,
+  institution: InstitutionSchema,
   createdBy: UserSchema,
   type: Type.String(),
   name: Type.String(),
