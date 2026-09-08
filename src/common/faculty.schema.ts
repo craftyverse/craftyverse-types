@@ -1,10 +1,12 @@
 import { type Static, Type } from "@sinclair/typebox";
 import { NullableStringSchema } from "./errors";
+import { InstitutionSchema } from "./institution.schema";
+import { UserSchema } from "./user.schema";
 
 export const FacultySchema = Type.Object({
   id: Type.String(),
-  institutionId: Type.String(),
-  createdBy: Type.String(),
+  institutionId: InstitutionSchema,
+  createdBy: UserSchema,
   type: Type.String(),
   name: Type.String(),
   code: Type.String(),
