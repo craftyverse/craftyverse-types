@@ -17,7 +17,7 @@ export const CreateFacultyReplySchema = Type.Object({
   name: Type.String(),
   code: Type.String(),
   type: Type.String(),
-  description: Type.String(),
+  description: Type.Optional(Type.String()),
   institutionId: Type.String(),
 });
 
