@@ -10,7 +10,7 @@ export const FacultySchema = Type.Object({
   type: Type.String(),
   name: Type.String(),
   code: Type.String(),
-  description: Type.String(),
+  description: Type.Optional(Type.String()),
   status: Type.String(),
   createdAt: Type.String(),
   updatedAt: Type.String(),
