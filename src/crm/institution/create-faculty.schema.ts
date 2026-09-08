@@ -1,0 +1,24 @@
+import { type Static, Type } from "@sinclair/typebox";
+
+export const CreateFacultyRequestSchema = Type.Object({
+  institutionId: Type.String(),
+  createdById: Type.String(),
+  type: Type.String(),
+  name: Type.String(),
+  code: Type.String(),
+  status: Type.String(),
+  description: Type.Optional(Type.String()),
+});
+
+export type CreateFacultyRequest = Static<typeof CreateFacultyRequestSchema>;
+
+export const CreateFacultyReplySchema = Type.Object({
+  id: Type.String(),
+  name: Type.String(),
+  code: Type.String(),
+  status: Type.String(),
+  institutionId: Type.String(),
+  userId: Type.String(),
+});
+
+export type CreateFacultyReply = Static<typeof CreateFacultyReplySchema>;
