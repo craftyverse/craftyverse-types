@@ -12,6 +12,8 @@ export const FacultyStatusSchema = Type.Union([
   Type.Literal("active"),
 ]);
 
+export type FacultyStatus = Static<typeof FacultyStatusSchema>;
+
 export const FacultySchema = Type.Object({
   id: Type.String(),
   institution: InstitutionSchema,
