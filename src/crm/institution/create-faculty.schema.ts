@@ -4,10 +4,8 @@ import { FacultyStatusSchema } from "../../common";
 export const CreateFacultyRequestSchema = Type.Object({
   institutionId: Type.String(),
   createdById: Type.String(),
-  type: Type.String(),
   name: Type.String(),
   code: Type.String(),
-  status: FacultyStatusSchema,
   description: Type.Optional(Type.String()),
 });
 
