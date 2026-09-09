@@ -1,4 +1,5 @@
 import { type Static, Type } from "@sinclair/typebox";
+import { FacultyStatusSchema } from "../../common";
 
 export const CreateFacultyRequestSchema = Type.Object({
   institutionId: Type.String(),
@@ -6,7 +7,7 @@ export const CreateFacultyRequestSchema = Type.Object({
   type: Type.String(),
   name: Type.String(),
   code: Type.String(),
-  status: Type.String(),
+  status: FacultyStatusSchema,
   description: Type.Optional(Type.String()),
 });
 
