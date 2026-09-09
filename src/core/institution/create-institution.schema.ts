@@ -1,6 +1,7 @@
 import { type Static, Type } from "@sinclair/typebox";
 import {
   InstitutionSchema,
+  InstitutionStatusSchema,
   InstitutionTypeSchema,
   LocationReuqestSchema,
 } from "../../common";
@@ -15,7 +16,7 @@ export const CreateInstitutionRequestSchema = Type.Object({
   brandImageAssetId: Type.Optional(Type.String()),
   primaryBrandColor: Type.Optional(Type.String()),
   secondaryBrandColor: Type.Optional(Type.String()),
-  status: Type.String(),
+  status: InstitutionStatusSchema,
 });
 
 export type CreateInstitutionRequest = Static<
