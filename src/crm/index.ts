@@ -1,3 +1,3 @@
 export * as auth from "./auth";
-export * as institution from "./institution";
+export * as institutionOnboarding from "./institution-onboarding";
 export * as common from "./common";
