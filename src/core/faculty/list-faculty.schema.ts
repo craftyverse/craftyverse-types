@@ -1,7 +1,6 @@
 import { type Static, Type } from "@sinclair/typebox";
 import {
   FacultySchema,
-  FacultyStatusSchema,
   PaginationQueryStringSchema,
   PaginationSchema,
 } from "../../common";
