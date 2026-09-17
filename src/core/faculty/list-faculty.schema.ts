@@ -12,6 +12,12 @@ export type ListFacultyQueryString = Static<
   typeof ListFacultyQueryStringSchema
 >;
 
+export const ListFacultyParamSchema = Type.Object({
+  institutionId: Type.String(),
+});
+
+export type ListFacultyParam = Static<typeof ListFacultyParamSchema>;
+
 export const ListFacultyReplySchema = Type.Object({
   data: Type.Array(FacultySchema),
   pagination: PaginationSchema,
