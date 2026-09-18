@@ -29,6 +29,7 @@ export const InstitutionSchema = Type.Object({
   name: Type.String(),
   type: InstitutionTypeSchema,
   location: LocationSchema,
+  facultyCount: Type.String(),
   website: Type.Optional(Type.String()),
   domain: Type.Optional(Type.String()),
   logoAssetId: Type.Optional(Type.String()),
