@@ -38,6 +38,7 @@ export const ListInstitutionItemSchema = Type.Object({
   location: ListInstitutionLocationSchema,
   courseCount: Type.Optional(Type.Number()),
   resourceCount: Type.Optional(Type.Number()),
+  facultyCount: Type.Number(),
   edititedAdmins: Type.Optional(Type.Array(ListInstitutionAdminUserSchema)),
   status: InstitutionStatusSchema,
 });
