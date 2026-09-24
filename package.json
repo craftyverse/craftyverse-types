@@ -29,6 +29,7 @@
     "@sinclair/typebox": "^0.34.49"
   },
   "devDependencies": {
+    "@types/node": "^26.6.2",
     "typescript": "^6.0.3"
   }
 }
