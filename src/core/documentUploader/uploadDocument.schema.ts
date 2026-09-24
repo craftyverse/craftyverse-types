@@ -1,5 +1,4 @@
 import { type Static, Type } from "@sinclair/typebox";
-import { UserSchema } from "../../common";
 
 /**
  * Lifecycle states exposed for a document upload.
