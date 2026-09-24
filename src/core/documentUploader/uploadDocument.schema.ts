@@ -18,12 +18,12 @@ export type DocumentUploadStatus = Static<typeof DocumentUploadStatusSchema>;
 /**
  * Response schema describing an accepted document and its upload state.
  */
+
 export const UploadDocumentReplySchema = Type.Object({
   objectKey: Type.String(),
   messageId: Type.String(),
   fileSize: Type.String(),
-  // Add user schema in craftyverse-types
-  user: UserSchema,
+  url: Type.String(),
 });
 
 /**
