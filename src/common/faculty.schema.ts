@@ -23,8 +23,6 @@ export const FacultySchema = Type.Object({
   code: Type.String(),
   description: Type.Optional(Type.String()),
   status: FacultyStatusSchema,
-  resourceCount: Type.Optional(Type.Number()),
-  subjectCount: Type.Optional(Type.Number()),
   createdAt: Type.String(),
   updatedAt: Type.String(),
   deletedAt: NullableStringSchema,

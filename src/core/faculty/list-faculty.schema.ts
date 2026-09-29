@@ -17,8 +17,16 @@ export const ListFacultyParamSchema = Type.Object({
 
 export type ListFacultyParam = Static<typeof ListFacultyParamSchema>;
 
+export const ListFacultyItemSchema = Type.Object({
+  ...FacultySchema.properties,
+  subjectCount: Type.Integer({ minimum: 0 }),
+  resourceCount: Type.Integer({ minimum: 0 }),
+});
+
+export type ListFacultyItem = Static<typeof ListFacultyItemSchema>;
+
 export const ListFacultyReplySchema = Type.Object({
-  data: Type.Array(FacultySchema),
+  data: Type.Array(ListFacultyItemSchema),
   pagination: PaginationSchema,
 });
 
