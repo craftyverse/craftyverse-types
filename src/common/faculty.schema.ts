@@ -25,6 +25,8 @@ export const FacultySchema = Type.Object({
   status: FacultyStatusSchema,
   createdAt: Type.String(),
   updatedAt: Type.String(),
+  iconKey: Type.String(),
+  colorKey: Type.String(),
   deletedAt: NullableStringSchema,
 });
 
