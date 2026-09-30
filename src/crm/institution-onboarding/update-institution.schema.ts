@@ -21,3 +21,7 @@ export type UpdateInstitutionRequest = Static<
 export const UpdateInstitutionReplySchema = Type.Object({
   id: Type.String(),
 });
+
+export type UpdateInstitutionReply = Static<
+  typeof UpdateInstitutionReplySchema
+>;
