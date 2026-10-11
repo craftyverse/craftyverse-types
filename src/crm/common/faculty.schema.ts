@@ -16,4 +16,4 @@ export const FacultySchema = Type.Object({
   deletedAt: Type.Optional(Type.String()),
 });
 
-export type RetrieveFacultyReply = Static<typeof FacultySchema>;
+export type Faculty = Static<typeof FacultySchema>;
