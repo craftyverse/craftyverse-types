@@ -1,0 +1,14 @@
+import { Type, type Static } from "@sinclair/typebox";
+import { SubjectSchema } from "../../common";
+
+export const CreateSubjectRequestSchema = Type.Object({
+  code: Type.String(),
+  name: Type.String(),
+  description: Type.Optional(Type.String()),
+});
+
+export type CreateSubjectRequest = Static<typeof CreateSubjectRequestSchema>;
+
+export const CreateSubjectReplySchema = SubjectSchema;
+
+export type CreateSubjectReply = Static<typeof CreateSubjectReplySchema>;
