@@ -47,11 +47,28 @@ export const SubjectOfferingSchema = Type.Object({
 
 export type SubjectOffering = Static<typeof SubjectOfferingSchema>;
 
+export const SubjectStatusSchema = Type.Union([
+  Type.Literal("draft"),
+  Type.Literal("archived"),
+  Type.Literal("active"),
+  Type.Literal("deleted"),
+]);
+
+export type SubjectStatus = Static<typeof SubjectStatusSchema>;
+
+export const SubjectTypeSchema = Type.Union([
+  Type.Literal("school"),
+  Type.Literal("university"),
+  Type.Literal("vocational"),
+]);
+
+export type SubjectType = Static<typeof SubjectTypeSchema>;
+
 export const SubjectSchema = Type.Object({
   id: Type.String(),
   institution: InstitutionSchema,
   createdBy: UserSchema,
-  type: Type.String(),
+  type: SubjectTypeSchema,
   name: Type.String(),
   code: Type.String(),
   abbreviatedName: Type.Optional(NullableStringSchema),
@@ -59,7 +76,7 @@ export const SubjectSchema = Type.Object({
   themeColor: Type.Optional(NullableStringSchema),
   brandImageAssetId: Type.Optional(NullableStringSchema),
   // The model does not currently constrain subject statuses to an enum.
-  status: Type.String(),
+  status: SubjectStatusSchema,
   // Omitted relationships were not loaded; an empty array means none exist.
   // Courses are resolved through course_subject and may span faculties.
   courses: Type.Optional(Type.Array(SubjectCourseSchema)),
