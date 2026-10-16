@@ -5,6 +5,8 @@ export const CreateSubjectRequestSchema = Type.Object({
   code: Type.String(),
   name: Type.String(),
   description: Type.Optional(Type.String()),
+  type: Type.String(),
+  status: Type.String(),
 });
 
 export type CreateSubjectRequest = Static<typeof CreateSubjectRequestSchema>;
