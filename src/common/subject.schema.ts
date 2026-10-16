@@ -81,7 +81,7 @@ export const SubjectSchema = Type.Object({
   // Courses are resolved through course_subject and may span faculties.
   courses: Type.Optional(Type.Array(SubjectCourseSchema)),
   offerings: Type.Optional(Type.Array(SubjectOfferingSchema)),
-  TimestampSchema,
+  creationInfo: TimestampSchema,
 });
 
 export type Subject = Static<typeof SubjectSchema>;
