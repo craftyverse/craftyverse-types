@@ -3,6 +3,7 @@ import { NullableStringSchema } from "./errors";
 import { InstitutionSchema } from "./institution.schema";
 import { UserSchema } from "./user.schema";
 import { TimestampSchema } from "./timestamp.schema";
+import { FacultySchema } from "./faculty.schema";
 
 export const SubjectCourseSchema = Type.Object({
   id: Type.String(),
@@ -66,7 +67,7 @@ export type SubjectType = Static<typeof SubjectTypeSchema>;
 
 export const SubjectSchema = Type.Object({
   id: Type.String(),
-  institution: InstitutionSchema,
+  owningFaculty: FacultySchema,
   createdBy: UserSchema,
   type: SubjectTypeSchema,
   name: Type.String(),
