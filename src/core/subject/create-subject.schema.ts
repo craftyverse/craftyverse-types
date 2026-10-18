@@ -8,6 +8,7 @@ export const CreateSubjectRequestSchema = Type.Object({
   type: Type.String(),
   status: Type.String(),
   institutionId: Type.String({ format: "uuid" }),
+  createdById: Type.String({ format: "uuid" }),
   owningFacultyId: Type.String({ format: "uuid" }),
 });
 
