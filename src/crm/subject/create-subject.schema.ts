@@ -13,6 +13,8 @@ export const CreateSubjectRequestSchema = Type.Object({
 
 export type CreateSubjectRequest = Static<typeof CreateSubjectRequestSchema>;
 
-export const CreateSubjectReplySchema = SubjectSchema;
+export const CreateSubjectReplySchema = Type.Object({
+  message: Type.String(),
+});
 
 export type CreateSubjectReply = Static<typeof CreateSubjectReplySchema>;
