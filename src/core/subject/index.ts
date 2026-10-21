@@ -1,2 +1,2 @@
-export * from "./list-subject.schema";
+export * from "./search-subject.schema";
 export * from "./create-subject.schema";

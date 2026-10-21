@@ -7,7 +7,7 @@ import {
 
 const CountSchema = Type.Integer({ minimum: 0 });
 
-export const ListSubjectQueryStringSchema = Type.Intersect([
+export const SearchSubjectQueryStringSchema = Type.Intersect([
   Type.Object({
     facultyId: Type.Optional(Type.String()),
     semester: Type.Optional(Type.String()),
@@ -18,11 +18,11 @@ export const ListSubjectQueryStringSchema = Type.Intersect([
   PaginationQueryStringSchema,
 ]);
 
-export type ListSubjectQueryString = Static<
-  typeof ListSubjectQueryStringSchema
+export type SearchSubjectQueryString = Static<
+  typeof SearchSubjectQueryStringSchema
 >;
 
-export const ListSubjectItemSchema = Type.Object({
+export const SearchSubjectItemSchema = Type.Object({
   subject: SubjectSchema,
   resourceSummary: Type.Object({
     total: CountSchema,
@@ -32,11 +32,11 @@ export const ListSubjectItemSchema = Type.Object({
   collectionCount: CountSchema,
 });
 
-export type ListSubjectItem = Static<typeof ListSubjectItemSchema>;
+export type SearchSubjectItem = Static<typeof SearchSubjectItemSchema>;
 
-export const ListSubjectReplySchema = Type.Object({
-  data: Type.Array(ListSubjectItemSchema),
+export const SearchSubjectReplySchema = Type.Object({
+  data: Type.Array(SearchSubjectItemSchema),
   pagination: PaginationSchema,
 });
 
-export type ListSubjectReply = Static<typeof ListSubjectReplySchema>;
+export type SearchSubjectReply = Static<typeof SearchSubjectReplySchema>;
