@@ -4,6 +4,16 @@ import { InstitutionSchema } from "./institution.schema";
 import { UserSchema } from "./user.schema";
 import { TimestampSchema } from "./timestamp.schema";
 import { FacultySchema } from "./faculty.schema";
+import { SubjectOfferingSchema } from "./subject-offering.schema";
+
+export {
+  SubjectAcademicPeriodSchema,
+  SubjectOfferingStaffSchema,
+  SubjectOfferingSchema,
+  type SubjectAcademicPeriod,
+  type SubjectOfferingStaff,
+  type SubjectOffering,
+} from "./subject-offering.schema";
 
 export const SubjectCourseSchema = Type.Object({
   id: Type.String(),
@@ -18,35 +28,6 @@ export const SubjectCourseSchema = Type.Object({
 });
 
 export type SubjectCourse = Static<typeof SubjectCourseSchema>;
-
-export const SubjectAcademicPeriodSchema = Type.Object({
-  id: Type.String(),
-  institutionId: Type.String(),
-  name: Type.String(),
-  startsOn: NullableStringSchema,
-  endsOn: NullableStringSchema,
-  TimestampSchema,
-});
-
-export type SubjectAcademicPeriod = Static<typeof SubjectAcademicPeriodSchema>;
-
-export const SubjectOfferingStaffSchema = UserSchema;
-
-export type SubjectOfferingStaff = Static<typeof SubjectOfferingStaffSchema>;
-
-export const SubjectOfferingSchema = Type.Object({
-  id: Type.String(),
-  institutionId: Type.String(),
-  subjectId: Type.String(),
-  academicPeriod: SubjectAcademicPeriodSchema,
-  code: Type.String(),
-  status: Type.String(),
-  // Staff roles belong to an offering, rather than to the subject itself.
-  staff: Type.Optional(Type.Array(SubjectOfferingStaffSchema)),
-  TimestampSchema,
-});
-
-export type SubjectOffering = Static<typeof SubjectOfferingSchema>;
 
 export const SubjectStatusSchema = Type.Union([
   Type.Literal("draft"),

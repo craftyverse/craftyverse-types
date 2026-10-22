@@ -2,6 +2,7 @@ import { Type, type Static } from "@sinclair/typebox";
 import {
   PaginationQueryStringSchema,
   PaginationSchema,
+  SubjectOfferingSchema,
   SubjectSchema,
 } from "../../common";
 
@@ -22,20 +23,23 @@ export type SearchSubjectQueryString = Static<
   typeof SearchSubjectQueryStringSchema
 >;
 
-export const SearchSubjectItemSchema = Type.Object({
-  subject: SubjectSchema,
+export const SearchSubjectContentItemSchema = Type.Object({
+  subject: Type.Omit(SubjectSchema, ["offerings", "courses"]),
+  selectedOffering: Type.Optional(SubjectOfferingSchema),
   resourceSummary: Type.Object({
     total: CountSchema,
     byType: Type.Record(Type.String(), CountSchema),
-    byProcessingStatus: Type.Record(Type.String(), CountSchema),
   }),
   collectionCount: CountSchema,
 });
 
-export type SearchSubjectItem = Static<typeof SearchSubjectItemSchema>;
-
 export const SearchSubjectReplySchema = Type.Object({
-  data: Type.Array(SearchSubjectItemSchema),
+  summary: Type.Object({
+    total: CountSchema,
+    byType: Type.Record(Type.String(), CountSchema),
+    byProcessingStatus: Type.Record(Type.String(), CountSchema),
+  }),
+  data: Type.Array(SearchSubjectContentItemSchema),
   pagination: PaginationSchema,
 });
 

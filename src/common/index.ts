@@ -5,5 +5,6 @@ export * from "./institution.schema";
 export * from "./pagination.schema";
 export * from "./faculty.schema";
 export * from "./subject.schema";
+export * from "./subject-offering.schema";
 export * from "./resource.schema";
 export * from "./timestamp.schema";
