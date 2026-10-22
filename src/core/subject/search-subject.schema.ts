@@ -13,7 +13,7 @@ export const SearchSubjectQueryStringSchema = Type.Intersect([
     facultyId: Type.Optional(Type.String()),
     semester: Type.Optional(Type.String()),
     offeringYear: Type.Optional(Type.String()),
-    subjectCoordinator: Type.Optional(Type.String()),
+    subjectLecturer: Type.Optional(Type.String()),
     q: Type.Optional(Type.String()),
   }),
   PaginationQueryStringSchema,
@@ -34,7 +34,7 @@ export const SearchSubjectContentItemSchema = Type.Object({
 });
 
 export const SearchSubjectReplySchema = Type.Object({
-  summary: Type.Object({
+  overallSummary: Type.Object({
     total: CountSchema,
     byType: Type.Record(Type.String(), CountSchema),
     byProcessingStatus: Type.Record(Type.String(), CountSchema),
