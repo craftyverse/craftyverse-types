@@ -9,6 +9,7 @@ import { CountSchema } from "../../common/utils.schema";
 
 export const SearchSubjectQueryStringSchema = Type.Intersect([
   Type.Object({
+    institution: Type.Optional(Type.String()),
     facultyId: Type.Optional(Type.String()),
     semester: Type.Optional(Type.String()),
     offeringYear: Type.Optional(Type.String()),
