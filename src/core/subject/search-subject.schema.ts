@@ -5,8 +5,7 @@ import {
   SubjectOfferingSchema,
   SubjectSchema,
 } from "../../common";
-
-const CountSchema = Type.Integer({ minimum: 0 });
+import { CountSchema } from "../../common/utils.schema";
 
 export const SearchSubjectQueryStringSchema = Type.Intersect([
   Type.Object({
