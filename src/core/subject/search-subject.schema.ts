@@ -35,6 +35,7 @@ export const SearchSubjectContentItemSchema = Type.Object({
 
 export const SearchSubjectReplySchema = Type.Object({
   overallSummary: Type.Object({
+    collectionTotal: CountSchema,
     total: CountSchema,
     byType: Type.Record(Type.String(), CountSchema),
     byProcessingStatus: Type.Record(Type.String(), CountSchema),

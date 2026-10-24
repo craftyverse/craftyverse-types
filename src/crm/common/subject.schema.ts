@@ -2,16 +2,24 @@ import { Type, type Static } from "@sinclair/typebox";
 import { PaginationQueryStringSchema, PaginationSchema } from "../../common";
 import { CountSchema } from "../../common/utils.schema";
 
-export const SearchSubjectQueryStringSchema = Type.Intersect([
+export const SubjectListFiltersSchema = Type.Intersect([
   Type.Object({
-    institutionId: Type.Optional(Type.String()),
-    facultyId: Type.Optional(Type.String()),
     semester: Type.Optional(Type.String()),
     offeringYear: Type.Optional(Type.String()),
     subjectLecturer: Type.Optional(Type.String()),
     q: Type.Optional(Type.String()),
   }),
   PaginationQueryStringSchema,
+]);
+
+export type SubjectListFilters = Static<typeof SubjectListFiltersSchema>;
+
+export const SearchSubjectQueryStringSchema = Type.Intersect([
+  Type.Object({
+    institutionId: Type.Optional(Type.String()),
+    facultyId: Type.Optional(Type.String()),
+  }),
+  SubjectListFiltersSchema,
 ]);
 
 export type SearchSubjectQueryString = Static<
@@ -33,6 +41,18 @@ export const SubjectAvatarSchema = Type.Object({
 
 export type SubjectAvatar = Static<typeof SubjectAvatarSchema>;
 
+export const SubjectResourceSummarySchema = Type.Object({
+  lectureTypeCount: Type.Optional(InformationCountSchema),
+  tutorialTypeCount: Type.Optional(InformationCountSchema),
+  assessmentTypeCount: Type.Optional(InformationCountSchema),
+  labsTypeCount: Type.Optional(InformationCountSchema),
+  unitGuideTypeCount: Type.Optional(InformationCountSchema),
+  pastExamTypeCount: Type.Optional(InformationCountSchema),
+  textbookTypeCount: Type.Optional(InformationCountSchema),
+});
+
+export type SubjectResourceSummary = Static<typeof SubjectResourceSummarySchema>;
+
 export const SubjectCardItemSchema = Type.Object({
   id: Type.String(),
   name: Type.String(),
@@ -41,21 +61,13 @@ export const SubjectCardItemSchema = Type.Object({
   description: Type.Optional(Type.String()),
   totalResourceCount: InformationCountSchema,
   collectionCount: InformationCountSchema,
-  resourceSummary: Type.Object({
-    lectureTypeCount: Type.Optional(InformationCountSchema),
-    tutorialTypeCount: Type.Optional(InformationCountSchema),
-    assessmentTypeCount: Type.Optional(InformationCountSchema),
-    labsTypeCount: Type.Optional(InformationCountSchema),
-    unitGuideTypeCount: Type.Optional(InformationCountSchema),
-    pastExamTypeCount: Type.Optional(InformationCountSchema),
-    textbookTypeCount: Type.Optional(InformationCountSchema),
-  }),
+  resourceSummary: SubjectResourceSummarySchema,
   updateStatus: Type.String(),
 });
 
 export type SubjectCardItem = Static<typeof SubjectCardItemSchema>;
 
-export const OverallSummarySchema = Type.Object({
+export const SubjectListSummarySchema = Type.Object({
   totalSubjectCount: CountSchema,
   totalResourcesCount: CountSchema,
   totalCollectionCount: CountSchema,
@@ -64,14 +76,18 @@ export const OverallSummarySchema = Type.Object({
   totalProcessingCount: CountSchema,
 });
 
-export type OverallSummary = Static<typeof OverallSummarySchema>;
+export type SubjectListSummary = Static<typeof SubjectListSummarySchema>;
 
-export const SearchSubjectPageReplySchema = Type.Object({
-  overallSummary: OverallSummarySchema,
+export const SubjectListReplySchema = Type.Object({
+  overallSummary: SubjectListSummarySchema,
   subjects: Type.Array(SubjectCardItemSchema),
   pagination: PaginationSchema,
 });
 
-export type SearchSubjectPageReply = Static<
-  typeof SearchSubjectPageReplySchema
->;
+export type SubjectListReply = Static<typeof SubjectListReplySchema>;
+
+// Compatibility exports for existing search consumers.
+export const OverallSummarySchema = SubjectListSummarySchema;
+export type OverallSummary = SubjectListSummary;
+export const SearchSubjectPageReplySchema = SubjectListReplySchema;
+export type SearchSubjectPageReply = SubjectListReply;
