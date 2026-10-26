@@ -42,6 +42,7 @@ export const SubjectAvatarSchema = Type.Object({
 export type SubjectAvatar = Static<typeof SubjectAvatarSchema>;
 
 export const SubjectResourceSummarySchema = Type.Object({
+  byProcessingStatus: Type.Record(Type.String(), CountSchema),
   lectureTypeCount: Type.Optional(InformationCountSchema),
   tutorialTypeCount: Type.Optional(InformationCountSchema),
   assessmentTypeCount: Type.Optional(InformationCountSchema),

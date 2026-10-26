@@ -29,6 +29,7 @@ export const SearchSubjectContentItemSchema = Type.Object({
   resourceSummary: Type.Object({
     total: CountSchema,
     byType: Type.Record(Type.String(), CountSchema),
+    byProcessingStatus: Type.Record(Type.String(), CountSchema),
   }),
   collectionCount: CountSchema,
 });
