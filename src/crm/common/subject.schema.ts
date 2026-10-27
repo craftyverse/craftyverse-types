@@ -1,5 +1,9 @@
 import { Type, type Static } from "@sinclair/typebox";
-import { PaginationQueryStringSchema, PaginationSchema } from "../../common";
+import {
+  PaginationQueryStringSchema,
+  PaginationSchema,
+  TimestampSchema,
+} from "../../common";
 import { CountSchema } from "../../common/utils.schema";
 
 export const SubjectListFiltersSchema = Type.Intersect([
@@ -52,7 +56,9 @@ export const SubjectResourceSummarySchema = Type.Object({
   textbookTypeCount: Type.Optional(InformationCountSchema),
 });
 
-export type SubjectResourceSummary = Static<typeof SubjectResourceSummarySchema>;
+export type SubjectResourceSummary = Static<
+  typeof SubjectResourceSummarySchema
+>;
 
 export const SubjectCardItemSchema = Type.Object({
   id: Type.String(),
@@ -64,6 +70,7 @@ export const SubjectCardItemSchema = Type.Object({
   collectionCount: InformationCountSchema,
   resourceSummary: SubjectResourceSummarySchema,
   updateStatus: Type.String(),
+  timestamps: TimestampSchema,
 });
 
 export type SubjectCardItem = Static<typeof SubjectCardItemSchema>;
