@@ -11,7 +11,7 @@ export const RetrieveSubjectParamSchema = Type.Object({
 
 export type RetrieveSubjectParam = Static<typeof RetrieveSubjectParamSchema>;
 
-export const RetireveSubjectOverviewReplySchema = Type.Object({
+export const RetireveSubjectReplySchema = Type.Object({
   subject: SubjectSchema,
   recentOfferings: Type.Optional(
     Type.Array(SubjectOfferingSchema, { maxItems: 10 }),
@@ -21,6 +21,4 @@ export const RetireveSubjectOverviewReplySchema = Type.Object({
   // TODO: Notifications and updates post MVP
 });
 
-export type RetireveSubjectReply = Static<
-  typeof RetireveSubjectOverviewReplySchema
->;
+export type RetireveSubjectReply = Static<typeof RetireveSubjectReplySchema>;
