@@ -14,9 +14,9 @@ export type RetrieveSubjectParam = Static<typeof RetrieveSubjectParamSchema>;
 export const RetireveSubjectOverviewReplySchema = Type.Object({
   subject: SubjectSchema,
   recentOfferings: Type.Optional(
-    Type.Array(SubjectOfferingSchema, { maxItems: 2 }),
+    Type.Array(SubjectOfferingSchema, { maxItems: 10 }),
   ),
-  sharedResources: Type.Optional(Type.Array(ResourceSchema, { maxItems: 3 })),
+  sharedResources: Type.Optional(Type.Array(ResourceSchema, { maxItems: 10 })),
 
   // TODO: Notifications and updates post MVP
 });
