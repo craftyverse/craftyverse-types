@@ -1,7 +1,7 @@
 import { Type, type Static } from "@sinclair/typebox";
 import {
   ResourceVisibilitySchema,
-  SubjectOfferingEnrolmentStatusSchema,
+  SubjectOfferingStatusSchema,
 } from "../../common";
 
 export const RetrieveSubjectOverviewParamSchema = Type.Object({
@@ -12,24 +12,34 @@ export type RetrieveSubjectOverviewParam = Static<
   typeof RetrieveSubjectOverviewParamSchema
 >;
 
+export const RetrieveSubjectOverviewAcademicPeriodSchema = Type.Object({
+  name: Type.String(),
+  startsOn: Type.String(),
+  endsOn: Type.String(),
+});
+
+export type RetrieveSubjectOverviewAcademicPeriod = Static<
+  typeof RetrieveSubjectOverviewAcademicPeriodSchema
+>;
+
+export const RetrieveSubjectOverviewTeachingStaffSchema = Type.Object({
+  name: Type.String(),
+  type: Type.String(),
+  profileUrl: Type.Optional(Type.String()),
+});
+
+export type RetrieveSubjectOverviewTeachingStaff = Static<
+  typeof RetrieveSubjectOverviewTeachingStaffSchema
+>;
+
 export const RetrieveSubjectOverviewSubjectOfferingSchema = Type.Object({
   deliveryMode: Type.String(),
-  status: SubjectOfferingEnrolmentStatusSchema,
-  academicPeriod: Type.Object({
-    name: Type.String(),
-    startsOn: Type.String(),
-    endsOn: Type.String(),
-  }),
+  status: SubjectOfferingStatusSchema,
+  academicPeriod: Type.Optional(RetrieveSubjectOverviewAcademicPeriodSchema),
   teachingStaff: Type.Optional(
-    Type.Array(
-      Type.Object({
-        name: Type.String(),
-        type: Type.String(),
-        profileUrl: Type.Optional(Type.String()),
-      }),
-    ),
+    Type.Array(RetrieveSubjectOverviewTeachingStaffSchema),
   ),
-  enrolledStudentCount: Type.Number(),
+  enrolledStudentCount: Type.Optional(Type.Number({ minimum: 0 })),
 });
 
 export type RetrieveSubjectOverviewSubjectOffering = Static<
