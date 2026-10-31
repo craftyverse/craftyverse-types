@@ -1,0 +1,64 @@
+import { Type, type Static } from "@sinclair/typebox";
+import {
+  ResourceVisibilitySchema,
+  SubjectOfferingEnrolmentStatusSchema,
+} from "../../common";
+
+export const RetrieveSubjectOverviewParamSchema = Type.Object({
+  subjectId: Type.String(),
+});
+
+export type RetrieveSubjectOverviewParam = Static<
+  typeof RetrieveSubjectOverviewParamSchema
+>;
+
+export const RetrieveSubjectOverviewSubjectOfferingSchema = Type.Object({
+  deliveryMode: Type.String(),
+  status: SubjectOfferingEnrolmentStatusSchema,
+  academicPeriod: Type.Object({
+    name: Type.String(),
+    startsOn: Type.String(),
+    endsOn: Type.String(),
+  }),
+  teachingStaff: Type.Optional(
+    Type.Array(
+      Type.Object({
+        name: Type.String(),
+        type: Type.String(),
+        profileUrl: Type.Optional(Type.String()),
+      }),
+    ),
+  ),
+  enrolledStudentCount: Type.Number(),
+});
+
+export type RetrieveSubjectOverviewSubjectOffering = Static<
+  typeof RetrieveSubjectOverviewSubjectOfferingSchema
+>;
+
+export const RetrieveSubjectOverviewSharedResourceSchema = Type.Object({
+  type: Type.String(),
+  documentName: Type.String(),
+  visibility: ResourceVisibilitySchema,
+  createdAt: Type.String(),
+  updatedAt: Type.String(),
+});
+
+export type RetrieveSubjectOverviewSharedResource = Static<
+  typeof RetrieveSubjectOverviewSharedResourceSchema
+>;
+
+export const RetrieveSubjectOverviewReplySchema = Type.Object({
+  subjectInformation: Type.Object({
+    name: Type.String(),
+    code: Type.String(),
+    status: Type.String(),
+    description: Type.Optional(Type.String()),
+  }),
+  subjectOfferings: Type.Optional(
+    Type.Array(RetrieveSubjectOverviewSubjectOfferingSchema),
+  ),
+  sharedResources: Type.Optional(
+    Type.Array(RetrieveSubjectOverviewSharedResourceSchema),
+  ),
+});

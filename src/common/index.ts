@@ -8,3 +8,4 @@ export * from "./subject.schema";
 export * from "./subject-offering.schema";
 export * from "./resource.schema";
 export * from "./timestamp.schema";
+export * from "./subject-offering-enrolment.schema";
