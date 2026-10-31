@@ -62,3 +62,7 @@ export const RetrieveSubjectOverviewReplySchema = Type.Object({
     Type.Array(RetrieveSubjectOverviewSharedResourceSchema),
   ),
 });
+
+export type RetrieveSubjectOverviewReply = Static<
+  typeof RetrieveSubjectOverviewReplySchema
+>;
