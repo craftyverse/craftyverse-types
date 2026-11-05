@@ -11,6 +11,16 @@ export const ResourceVisibilitySchema = Type.Union([
 
 export type ResourceVisibility = Static<typeof ResourceVisibilitySchema>;
 
+export const ResourceStatusSchema = Type.Union([
+  Type.Literal("uploading"),
+  Type.Literal("queued"),
+  Type.Literal("analysing"),
+  Type.Literal("ready"),
+  Type.Literal("active"),
+]);
+
+export type ResourceStatus = Static<typeof ResourceStatusSchema>;
+
 export const ResourceSchema = Type.Object({
   id: Type.String(),
   subjectId: Type.String(),
@@ -22,7 +32,7 @@ export const ResourceSchema = Type.Object({
   // These values are free-form strings in the model, pending domain enums.
   resourceType: Type.String({ maxLength: 50 }),
   visibility: ResourceVisibilitySchema,
-  status: Type.String({ maxLength: 20 }),
+  status: ResourceStatusSchema,
   storageKey: Type.Optional(NullableStringSchema),
   originalFilename: Type.Optional(NullableStringSchema),
   mimeType: Type.Optional(NullableStringSchema),
