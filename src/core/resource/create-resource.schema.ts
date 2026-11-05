@@ -28,3 +28,7 @@ export const CreateResourceRequestSchema = Type.Intersect([
 ]);
 
 export type CreateResourceRequest = Static<typeof CreateResourceRequestSchema>;
+
+export const CreateResourceReplySchema = ResourceSchema;
+
+export type CreateResourceReply = Static<typeof CreateResourceReplySchema>;
