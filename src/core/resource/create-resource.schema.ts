@@ -4,7 +4,7 @@ import {
   ResourceVisibilitySchema,
 } from "../../common/resource.schema";
 
-export const CreateResourceSchema = Type.Intersect([
+export const CreateResourceRequestSchema = Type.Intersect([
   Type.Pick(ResourceSchema, [
     "subjectId",
     "ownerUserId",
@@ -27,4 +27,4 @@ export const CreateResourceSchema = Type.Intersect([
   }),
 ]);
 
-export type CreateResource = Static<typeof CreateResourceSchema>;
+export type CreateResourceRequest = Static<typeof CreateResourceRequestSchema>;
