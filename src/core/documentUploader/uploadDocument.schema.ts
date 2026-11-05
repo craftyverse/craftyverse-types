@@ -5,9 +5,10 @@ import type { Readable } from "node:stream";
  * Lifecycle states exposed for a document upload.
  */
 export const DocumentUploadStatusSchema = Type.Union([
-  Type.Literal("uploaded"),
-  Type.Literal("failed"),
-  Type.Literal("Uploading"),
+  Type.Literal("uploading"),
+  Type.Literal("queued"),
+  Type.Literal("analysing"),
+  Type.Literal("ready"),
 ]);
 
 /**
@@ -16,6 +17,7 @@ export const DocumentUploadStatusSchema = Type.Union([
 export type DocumentUploadStatus = Static<typeof DocumentUploadStatusSchema>;
 
 export const UploadDocumentRequestSchema = Type.Object({
+  subjectId: Type.Optional(Type.String()),
   bucketName: Type.String(),
   userId: Type.String(),
   folderPath: Type.String(),
