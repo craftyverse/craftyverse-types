@@ -28,6 +28,10 @@ export const ResourceProcessingStatusSchema = Type.Union([
   Type.Literal("failed"),
 ]);
 
+export type ResourceProcessingStatus = Static<
+  typeof ResourceProcessingStatusSchema
+>;
+
 export const ResourceSchema = Type.Object({
   id: Type.String(),
   subjectId: Type.String(),
@@ -49,7 +53,7 @@ export const ResourceSchema = Type.Object({
   ),
   sourceUrl: Type.Optional(NullableStringSchema),
   contentHash: Type.Optional(NullableStringSchema),
-  processingStatus: Type.String({ maxLength: 20 }),
+  processingStatus: ResourceProcessingStatusSchema,
   processingGeneration: Type.Integer({ minimum: 0 }),
   processedAt: Type.Optional(NullableStringSchema),
   metadata: Type.Optional(
