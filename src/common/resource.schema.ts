@@ -21,6 +21,13 @@ export const ResourceStatusSchema = Type.Union([
 
 export type ResourceStatus = Static<typeof ResourceStatusSchema>;
 
+export const ResourceProcessingStatusSchema = Type.Union([
+  Type.Literal("pending"),
+  Type.Literal("in_progress"),
+  Type.Literal("done"),
+  Type.Literal("failed"),
+]);
+
 export const ResourceSchema = Type.Object({
   id: Type.String(),
   subjectId: Type.String(),
